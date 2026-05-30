@@ -5,6 +5,7 @@ import { serverConfig } from './configs/server.config';
 import { attachCorrelationIdMiddleware } from './middlewares/correlation.middleware';
 import { appErrorHandler, genericErrorHandler } from './middlewares/error.middleware';
 import apiRouter from './routes';
+import { startReleaseExpiredSlotReservationsScheduler } from './schedulers/reservationExpiry.scheduler';
 
 const app = express();
 
@@ -20,4 +21,5 @@ app.use(genericErrorHandler);
 
 app.listen(serverConfig.PORT, () => {
     logger.info(`Server is running on http://localhost:${serverConfig.PORT}`);
+    startReleaseExpiredSlotReservationsScheduler();
 });
